@@ -663,7 +663,10 @@ function SubscribeInner() {
       )}
 
       {plans === null ? (
+        <div className="space-y-4">
+          <div className="h-12 w-full rounded-lg bg-fg/5 animate-pulse" />
         <SkeletonPlanCards label={tr("Loading plans")} />
+        </div>
       ) : loadFailed ? (
         <Empty
           title={tr("Could not load plans")}

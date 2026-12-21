@@ -177,7 +177,10 @@ function PaymentHistoryPanel({
       subtitle={tr("Every settled charge against your subscriptions, with a receipt you can download.")}
     >
       {state.status === "loading" ? (
-        <SkeletonRows rows={2} label={tr("Loading payment history")} />
+        <div className="space-y-6">
+          <SkeletonRows rows={2} label={tr("Loading subscriptions")} />
+          <SkeletonRows rows={4} label={tr("Loading payment history")} />
+        </div>
       ) : state.status === "unavailable" ? (
         <Notice tone="info">{tr("Payment history requires the payflow indexer (set NEXT_PUBLIC_API_URL). The chain records how many charges each subscription has taken, but not their amounts, fees or transaction hashes, so no receipt can be built from contract state alone.")}</Notice>
       ) : state.status === "error" ? (
