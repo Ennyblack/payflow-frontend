@@ -1341,12 +1341,14 @@ function AccountInner() {
           hint={
             runway && runway.hasActiveMandates
               ? runway.runsOutDate
-                ?tr("until {0}", { "0": formatDate(runway.runsOutDate) })
-                :tr("fully funded")
-              :tr("subscriptions billable")
+                ? tr("until {0}", { "0": formatDate(runway.runsOutDate) })
+                : tr("fully funded")
+              : tr("subscriptions billable")
           }
         />
       </div>
+
+      <VaultBalanceChart history={history} balance={balance} vaultMeta={vaultMeta} />
 
       {runway?.isLow && runway.hasActiveMandates && (
         <Notice tone="error">
