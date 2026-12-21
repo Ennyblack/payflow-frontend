@@ -116,7 +116,7 @@ export function SubscribeCardFlow({
         throw new Error(tr("Wallet changed. Check your wallet and try again."));
       }
 
-      const tx = await payflow.subscribe(address, plan.id, depositAmount, limit, signXdr);
+      const tx = await payflow.subscribe(address, plan.id, limit, signXdr);
       setDone(tx);
       await checkCancelledMandate();
     } catch (err) {
