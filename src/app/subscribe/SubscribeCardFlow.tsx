@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { useI18n } from "%/@i18n/provider"; // wait, use relative or exact alias
+import { useI18n } from "@/i18n/provider";
 import { api, type ApiPlan, type ApiMandate } from "@/lib/api";
 import { chainMandatesFor, chainPlans } from "@/lib/chain";
 import { config } from "@/lib/config";
@@ -12,7 +12,7 @@ import { planAvailability } from "@/lib/availability";
 import { checkChargeLimit } from "@/lib/subscribe-confirmation";
 import { DepositCoverageInput } from "@/components/DepositCoverageInput";
 import { LoadingButton } from "@/components/LoadingButton";
-import { Notice } from "@/components/ui";
+import { Notice, TxLink } from "@/components/ui";
 
 export function SubscribeCardFlow({
   plan,
@@ -134,7 +134,7 @@ export function SubscribeCardFlow({
     <div className="space-y-4">
       {error && <Notice tone="error">{error}</Notice>}
       {done && (
-        <Notice tone="success">
+        <Notice tone="ok">
           {cancelledMandate ? tr("Successfully re-subscribed!") : tr("Successfully subscribed!")}{ " " }
           <TxLink hash={done} />
         </Notice>

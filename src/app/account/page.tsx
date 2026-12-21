@@ -97,6 +97,7 @@ import { ContractVersionNotice } from "@/components/ContractVersionNotice";
 import { SyncLagIndicator } from "@/components/SyncLagIndicator";
 import { StaleDataNotice } from "@/components/StaleDataNotice";
 import { Money } from "@/components/Money";
+import { VaultBalanceChart } from "@/components/VaultBalanceChart";
 import { NotificationCentre } from "@/components/NotificationCentre";
 import { evaluateSubscriberNotifications } from "@/lib/notifications";
 import { LoadingButton } from "@/components/LoadingButton";
