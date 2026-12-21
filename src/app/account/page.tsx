@@ -1349,7 +1349,7 @@ function AccountInner() {
         />
       </div>
 
-      <VaultBalanceChart history={history} balance={balance} vaultMeta={vaultMeta} />
+      <VaultBalanceChart points={[]} meta={vaultMeta} />
 
       {runway?.isLow && runway.hasActiveMandates && (
         <Notice tone="error">
