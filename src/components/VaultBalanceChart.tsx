@@ -108,9 +108,9 @@ export function VaultBalanceChart({
             <p className="text-muted">
               {new Date(scaled[hoveredIndex]!.point.timestamp * 1000).toLocaleString()}
             </p>
-            {scaled[hoveredIndex]!.point.event && (
+            {scaled[hoveredIndex]!.point.label && (
               <p className="text-fg/80 mt-1">
-                {scaled[hoveredIndex]!.point.event}
+                {scaled[hoveredIndex]!.point.label}
               </p>
             )}
           </div>
