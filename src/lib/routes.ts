@@ -28,3 +28,5 @@ export const routes = {
     `/receipt/?tx=${segment(txHash)}&mandate=${segment(mandateId)}`,
   status: (): string => "/status",
 } as const;
+
+export type Routes = typeof routes[keyof typeof routes];
