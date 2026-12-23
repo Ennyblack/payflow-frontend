@@ -45,7 +45,7 @@ export function VaultBalanceChart({
       }
       return { x, y, point: p };
     });
-    return { scaled: result };
+    return { scaled: result, minVal: min, maxVal: max };
   }, [points]);
 
   const polylinePoints = scaled.map((s) => `${s.x},${s.y}`).join(" ");
