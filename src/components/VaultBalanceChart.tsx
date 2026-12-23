@@ -22,7 +22,7 @@ export function VaultBalanceChart({
   const reducedMotion = useReducedMotion();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  const { scaled, minVal, maxVal } = useMemo(() => {
+  const { scaled } = useMemo(() => {
     if (points.length === 0) return { scaled: [], minVal: 0n, maxVal: 0n };
     let min = points[0]!.balance;
     let max = points[0]!.balance;
@@ -45,7 +45,7 @@ export function VaultBalanceChart({
       }
       return { x, y, point: p };
     });
-    return { scaled: result, minVal: min, maxVal: max };
+    return { scaled: result };
   }, [points]);
 
   const polylinePoints = scaled.map((s) => `${s.x},${s.y}`).join(" ");
