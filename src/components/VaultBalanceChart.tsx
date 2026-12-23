@@ -103,10 +103,13 @@ export function VaultBalanceChart({
             }}
           >
             <p className="font-semibold text-fg">
-              {formatAmount(scaled[hoveredIndex]!.point.balance, meta)} ({scaled[hoveredIndex]!.point.label})
+              {scaled[hoveredIndex]!.point.label}
             </p>
             <p className="text-muted">
-              {new Date(scaled[hoveredIndex]!.point.timestamp * 1000).toLocaleDateString()}
+              {formatAmount(scaled[hoveredIndex]!.point.balance, meta)}
+            </p>
+            <p className="text-[10px] text-muted">
+              {new Date(scaled[hoveredIndex]!.point.timestamp).toLocaleString()}
             </p>
           </div>
         )}
@@ -140,7 +143,7 @@ export function VaultBalanceChart({
               {points.map((p, idx) => (
                 <tr key={p.timestamp + "-" + idx}>
                   <td className="py-2 pe-3 tabular-nums text-muted">
-                    {new Date(p.timestamp * 1000).toLocaleDateString()}
+                    {new Date(p.timestamp).toLocaleDateString()}
                   </td>
                   <td className="py-2 pe-3 text-fg">{p.label}</td>
                   <td className="py-2 tabular-nums text-end font-medium">

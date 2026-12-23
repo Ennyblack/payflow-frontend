@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import { useI18n } from "@/i18n/provider";
 
+import { useEffect, useRef, useState } from "react";
+import { copyToClipboard } from "@/lib/clipboard";
+
 type CopyState = "idle" | "copied" | "error";
-
-
 
 function CopyIcon() {
   return (
@@ -41,6 +41,7 @@ function CheckIcon() {
     </svg>
   );
 }
+
 /**
  * Copies the full value, never the truncated text shown beside it. The result
  * is announced through a polite live region so a screen-reader user knows the
@@ -58,16 +59,11 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
   }, []);
 
   async function handleCopy() {
-    try {
-      await navigator.clipboard.writeText(value);
-      setState("copied");
+    const ok = await copyToClipboard(value);
+    setState(ok ? "copied" : "error");
+
     if (timer.current) clearTimeout(timer.current);
-      timer.current = setTimeout(() => setState("idle"), 1_500);
-    } catch {
-      setState("error");
-      if (timer.current) clearTimeout(timer.current);
-      timer.current = setTimeout(() => setState("idle"), 4_000);
-    }
+    timer.current = setTimeout(() => setState("idle"), ok ? 1_500 : 4_000);
   }
 
   const announcement =
