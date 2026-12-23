@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { useI18n } from "@/i18n/provider";
-import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { TokenMeta } from "@/lib/format";
 import type { VaultBalancePoint } from "@/lib/vault";
 
@@ -19,11 +18,10 @@ export function VaultBalanceChart({
 }) {
   const { formatAmount, t: tr } = useI18n();
 
-  const reducedMotion = useReducedMotion();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const { scaled } = useMemo(() => {
-    if (points.length === 0) return { scaled: [], minVal: 0n, maxVal: 0n };
+    if (points.length === 0) return { scaled: [] };
     let min = points[0]!.balance;
     let max = points[0]!.balance;
     for (const p of points) {
@@ -45,7 +43,7 @@ export function VaultBalanceChart({
       }
       return { x, y, point: p };
     });
-    return { scaled: result, minVal: min, maxVal: max };
+    return { scaled: result };
   }, [points]);
 
   const polylinePoints = scaled.map((s) => `${s.x},${s.y}`).join(" ");
@@ -55,7 +53,7 @@ export function VaultBalanceChart({
       <div className="relative">
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          className={`h-44 w-full ${reducedMotion ? "transition-none" : ""}`}
+          className="h-44 w-full"
           preserveAspectRatio="none"
           role="img"
           aria-label={tr("Vault balance over the last 30 days")}
@@ -73,7 +71,7 @@ export function VaultBalanceChart({
             <polyline
               points={polylinePoints}
               fill="none"
-              className="stroke-[var(--chart-1)] transition-[stroke] duration-200"
+              className="stroke-[var(--chart-1)]"
               strokeWidth={2}
               strokeLinejoin="round"
               strokeLinecap="round"
