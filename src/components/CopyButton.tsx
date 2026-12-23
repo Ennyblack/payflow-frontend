@@ -1,9 +1,9 @@
 "use client";
 
+import { useState, useRef, useEffect, type ButtonHTMLAttributes } from "react";
 import { useI18n } from "@/i18n/provider";
-
-import { useEffect, useRef, useState } from "react";
 import { copyToClipboard } from "@/lib/clipboard";
+
 
 type CopyState = "idle" | "copied" | "error";
 
@@ -41,7 +41,6 @@ function CheckIcon() {
     </svg>
   );
 }
-
 /**
  * Copies the full value, never the truncated text shown beside it. The result
  * is announced through a polite live region so a screen-reader user knows the
