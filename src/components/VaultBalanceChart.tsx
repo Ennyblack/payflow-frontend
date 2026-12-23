@@ -49,6 +49,8 @@ export function VaultBalanceChart({
   }, [points]);
 
   const polylinePoints = scaled.map((s) => `${s.x},${s.y}`).join(" ");
+  void minVal;
+  void maxVal;
 
   return (
     <div className="space-y-3">
