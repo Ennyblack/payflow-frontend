@@ -24,7 +24,7 @@ export function SubscribeCardFlow({
   metas: Map<string, TokenMeta>;
   now: number;
 }) {
-  const { t: tr } = useI18n();
+  const { t: tr, translateMessage } = useI18n();
   const { address, networkMismatch, signXdr } = useWallet();
   const [loadingMandates, setLoadingMandates] = useState(false);
   const [cancelledMandate, setCancelledMandate] = useState<ApiMandate | null>(null);
@@ -140,19 +140,24 @@ export function SubscribeCardFlow({
         </Notice>
       )}
         <div>
-        <label htmlFor={`plan-charge-limit-${plan.id}`} className="block text-sm font-medium">
-          {tr("Charge cap (optional)")}
-          </label>
-          <input
-          id={`plan-charge-limit-${plan.id}`}
+        <label htmlFor={`max-charges-${plan.id}`} className="block text-sm font-medium">
+          {tr("Max charges (0 for open-ended)")}
+        </label>
+        <input
+          id={`max-charges-${plan.id}`}
           type="text"
+          inputMode="numeric"
           className="input mt-1 w-full"
-          placeholder={tr("e.g. 12 (leave blank for open-ended)")}
+          placeholder="0"
           value={maxCharges}
           onChange={(e) => setMaxCharges(e.target.value)}
-          />
+          aria-invalid={!chargeLimitCheck.ok || undefined}
+          aria-describedby={!chargeLimitCheck.ok ? `max-charges-error-${plan.id}` : undefined}
+        />
         {!chargeLimitCheck.ok && (
-          <p className="mt-1 text-xs text-error">{tr(chargeLimitCheck.message)}</p>
+          <p id={`max-charges-error-${plan.id}`} role="alert" className="mt-1 text-xs text-error">
+            {translateMessage(chargeLimitCheck.message)}
+          </p>
         )}
       </div>
 

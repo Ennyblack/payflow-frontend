@@ -194,7 +194,7 @@ function sampleMandate(overrides: Partial<ApiMandate> = {}): ApiMandate {
 }
 
 function assertLinkedError(input: HTMLElement, expectedText: RegExp | string) {
-  expect(input.getAttribute("aria-invalid") ?? "true").toBe("true");
+  expect(input.getAttribute("aria-invalid")).toBe("true");
   const describedBy = input.getAttribute("aria-describedby") ?? "";
   expect(describedBy.trim().length).toBeGreaterThan(0);
   const errorTexts = describedBy
@@ -343,7 +343,7 @@ describe("Form controls accessibility (#316)", () => {
     cleanup();
 
     render(<SubscribeCardFlow plan={samplePlan()} metas={new Map()} now={Math.floor(Date.now() / 1000)} />);
-    const cardInput = await screen.findByLabelText("Charge cap (optional)");
+    const cardInput = await screen.findByLabelText("Max charges (0 for open-ended)");
     fireEvent.change(cardInput, { target: { value: "2.5" } });
     assertLinkedError(cardInput, /Charge limit must be a whole number/);
   });
@@ -381,7 +381,7 @@ describe("Form controls accessibility (#316)", () => {
     render(<MerchantPage />);
 
     // Blurring an empty price marks the field invalid and points at #price-preview.
-    const priceInput = await screen.findByLabelText(/Amount \(XLM\)/i);
+    const priceInput = await screen.findByLabelText(/price/i);
     fireEvent.blur(priceInput);
     assertLinkedError(priceInput, /Enter an amount\./);
 
