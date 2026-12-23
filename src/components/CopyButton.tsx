@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useI18n } from "@/i18n/provider";
 
-
 type CopyState = "idle" | "copied" | "error";
+
+
 
 function CopyIcon() {
   return (
@@ -57,11 +58,16 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
   }, []);
 
   async function handleCopy() {
-    const ok = await copyToClipboard(value);
-    setState(ok ? "copied" : "error");
-
+    try {
+      await navigator.clipboard.writeText(value);
+      setState("copied");
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setState("idle"), ok ? 1_500 : 4_000);
+      timer.current = setTimeout(() => setState("idle"), 1_500);
+    } catch {
+      setState("error");
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(() => setState("idle"), 4_000);
+    }
   }
 
   const announcement =
