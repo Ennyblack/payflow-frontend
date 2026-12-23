@@ -135,7 +135,7 @@ export function SubscribeCardFlow({
       {error && <Notice tone="error">{error}</Notice>}
       {done && (
         <Notice tone="ok">
-          {cancelledMandate ? tr("Successfully re-subscribed!") : tr("Successfully subscribed!")}{ " " }
+          {cancelledMandate ? tr("Successfully re-subscribed!") : tr("Subscribed successfully!")}{ " " }
           <TxLink hash={done} />
         </Notice>
       )}

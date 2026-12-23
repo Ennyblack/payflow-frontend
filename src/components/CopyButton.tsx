@@ -78,7 +78,7 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
       <button
         type="button"
         onClick={() => void handleCopy()}
-        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded transition hover:bg-fg/10 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${state === "copied" ? "text-accent motion-safe:animate-bounce" : "text-muted"}`}
+        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded transition hover:bg-fg/10 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${state === "copied" ? "text-accent" : "text-muted"}`}
         aria-label={state === "copied" ? tr("Copied!") : tr("Copy {0}", { "0": label })}
         title={tr("Copy {0}", { "0": label })}
       >
