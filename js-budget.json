@@ -10,6 +10,7 @@
     "/plans": 300,
     "/receipt": 305,
     "/status": 295,
-    "/subscribe": 315
+    "/subscribe": 315,
+    "/404": 295
   }
 }
