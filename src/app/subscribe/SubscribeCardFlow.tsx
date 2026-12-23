@@ -1,21 +1,19 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { api, type ApiPlan, type ApiMandate } from "@/lib/api";
 import { useI18n } from "@/i18n/provider";
-import { Money } from "@/components/Money";
+import { api, type ApiPlan, type ApiMandate } from "@/lib/api";
 import { chainMandatesFor, chainPlans } from "@/lib/chain";
+import { Money } from "@/components/Money";
 import { config } from "@/lib/config";
 import { payflow } from "@/lib/lazy-payflow";
 import { useWallet } from "@/lib/wallet";
 import type { TokenMeta } from "@/lib/format";
+import { metaFor } from "@/lib/token";
 import { planAvailability } from "@/lib/availability";
 import { checkChargeLimit } from "@/lib/subscribe-confirmation";
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import { useI18n } from "@/i18n/provider";
-import { api, type ApiPlan, type ApiMandate } from "@/lib/api";
-import { chainMandatesFor, chainPlans } from "@/lib/chain";
-import { Money } from "@/components/Money";
+import { DepositCoverageInput } from "@/components/DepositCoverageInput";
+import { Notice, TxLink } from "@/components/ui";
 
 export function SubscribeCardFlow({
   plan,
@@ -104,7 +102,6 @@ export function SubscribeCardFlow({
     if (!chargeLimitCheck.ok) {
       return;
     }
-    const limit = chargeLimitCheck.limit;
     setBusy(true);
     setError(null);
     setDone(null);
