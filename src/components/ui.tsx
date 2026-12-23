@@ -262,6 +262,90 @@ export function SkeletonPlanDetail({ label = "Loading plan" }: { label?: string 
   );
 }
 
+/** Placeholder layout matching the merchant dashboard. */
+export function SkeletonMerchantDashboard({ label = "Loading merchant dashboard" }: { label?: string }) {
+  const { t: tr } = useI18n();
+  return (
+    <div role="status" aria-busy="true" className="space-y-6">
+      <span className="sr-only">{typeof label === "string" ? tr(label) : label}…</span>
+      <div aria-hidden="true" className="space-y-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }, (_, i) => (
+            <div key={i} className="panel space-y-2">
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-8 w-32" />
+              <Skeleton className="h-3 w-20" />
+            </div>
+          ))}
+        </div>
+        <div className="panel space-y-4">
+          <Skeleton className="h-6 w-48" />
+          <div className="grid gap-4 sm:grid-cols-2">
+            {Array.from({ length: 2 }, (_, i) => (
+              <div key={i} className="space-y-2 rounded-lg border border-edge p-4">
+                <Skeleton className="h-5 w-32" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-9 w-28 rounded-lg" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="panel space-y-4">
+          <Skeleton className="h-6 w-36" />
+          <SkeletonRows rows={3} label={label} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Placeholder layout matching the account subscription list and vault view. */
+export function SkeletonAccountPortal({ label = "Loading account" }: { label?: string }) {
+  const { t: tr } = useI18n();
+  return (
+    <div role="status" aria-busy="true" className="space-y-6">
+      <span className="sr-only">{typeof label === "string" ? tr(label) : label}…</span>
+      <div aria-hidden="true" className="space-y-6">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {Array.from({ length: 3 }, (_, i) => (
+            <div key={i} className="panel space-y-2">
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-8 w-28" />
+              <Skeleton className="h-3 w-24" />
+            </div>
+          ))}
+        </div>
+        <div className="panel space-y-4">
+          <Skeleton className="h-6 w-44" />
+          <SkeletonRows rows={3} label={label} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Placeholder layout matching the subscribe catalogue page. */
+export function SkeletonSubscribePage({ label = "Loading subscribe catalogue" }: { label?: string }) {
+  const { t: tr } = useI18n();
+  return (
+    <div role="status" aria-busy="true" className="space-y-6">
+      <span className="sr-only">{typeof label === "string" ? tr(label) : label}…</span>
+      <div aria-hidden="true" className="space-y-6">
+        <div className="panel space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Skeleton className="h-10 w-full sm:w-80 rounded-lg" />
+            <div className="flex gap-2">
+              <Skeleton className="h-10 w-28 rounded-lg" />
+              <Skeleton className="h-10 w-28 rounded-lg" />
+            </div>
+          </div>
+        </div>
+        <SkeletonPlanCards cards={4} label={label} />
+      </div>
+    </div>
+  );
+}
+
 const BADGE_TONES: Record<string, string> = {
   Active: "bg-accent/15 text-accent",
   Paused: "bg-warn/15 text-warn",

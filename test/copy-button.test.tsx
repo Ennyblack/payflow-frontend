@@ -40,6 +40,7 @@ describe("CopyButton", () => {
       expect(screen.getByRole("status").textContent).toBe(
         "example address copied to clipboard",
       );
+      expect(screen.getByRole("button", { name: "Copied!" })).toBeTruthy();
     });
   });
 });
