@@ -97,6 +97,7 @@ import { ContractVersionNotice } from "@/components/ContractVersionNotice";
 import { SyncLagIndicator } from "@/components/SyncLagIndicator";
 import { StaleDataNotice } from "@/components/StaleDataNotice";
 import { Money } from "@/components/Money";
+import { VaultBalanceChart } from "@/components/VaultBalanceChart";
 import { NotificationCentre } from "@/components/NotificationCentre";
 import { evaluateSubscriberNotifications } from "@/lib/notifications";
 import { LoadingButton } from "@/components/LoadingButton";
@@ -1072,12 +1073,14 @@ function AccountInner() {
           hint={
             runway && runway.hasActiveMandates
               ? runway.runsOutDate
-                ?tr("until {0}", { "0": formatDate(runway.runsOutDate) })
-                :tr("fully funded")
-              :tr("subscriptions billable")
+                ? tr("until {0}", { "0": formatDate(runway.runsOutDate) })
+                : tr("fully funded")
+              : tr("subscriptions billable")
           }
         />
       </div>
+
+      <VaultBalanceChart points={[]} meta={vaultMeta} />
 
       {runway?.isLow && runway.hasActiveMandates && (
         <Notice tone="error">
