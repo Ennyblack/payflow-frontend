@@ -140,7 +140,7 @@ export function VaultBalanceChart({
               {points.map((p, idx) => (
                 <tr key={p.timestamp + "-" + idx}>
                   <td className="py-2 pe-3 tabular-nums text-muted">
-                    {new Date(p.timestamp).toLocaleDateString()}
+                    {new Date(p.timestamp * 1000).toLocaleDateString()}
                   </td>
                   <td className="py-2 pe-3 text-fg">{p.label}</td>
                   <td className="py-2 tabular-nums text-end font-medium">
