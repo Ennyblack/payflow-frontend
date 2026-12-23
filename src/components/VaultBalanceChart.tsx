@@ -103,8 +103,13 @@ export function VaultBalanceChart({
             }}
           >
             <p className="font-semibold text-fg">
-              {scaled[hoveredIndex]!.point.label}
+              {formatAmount(scaled[hoveredIndex]!.point.balance, meta)}
             </p>
+            {scaled[hoveredIndex]!.point.event && (
+              <p className="text-muted">
+                {scaled[hoveredIndex]!.point.event}
+              </p>
+            )}
             <p className="text-muted">
               {formatAmount(scaled[hoveredIndex]!.point.balance, meta)}
             </p>
