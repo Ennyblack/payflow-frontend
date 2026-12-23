@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useI18n } from "@/i18n/provider";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { TokenMeta } from "@/lib/format";
@@ -18,7 +18,7 @@ export function VaultBalanceChart({
   meta: TokenMeta;
 }) {
   const { formatAmount, t: tr } = useI18n();
-  const tableId = useId();
+
   const reducedMotion = useReducedMotion();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -124,7 +124,7 @@ export function VaultBalanceChart({
         <summary className="cursor-pointer text-muted hover:text-fg">
           {tr("Show vault balance history as a table")}
         </summary>
-        <div className="mt-3 overflow-x-auto" id={tableId}>
+        <div className="mt-3 overflow-x-auto">
           <table className="w-full text-start text-sm">
             <thead>
               <tr className="border-b border-edge text-xs uppercase tracking-wide text-muted">
