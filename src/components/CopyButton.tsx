@@ -47,17 +47,9 @@ function CheckIcon() {
  * is announced through a polite live region so a screen-reader user knows the
  * click worked.
  */
-export function CopyButton({
-  value,
-  label,
-  className = "",
-}: {
-  value: string;
-  label: string;
-  className?: string;
-}) {
-  const [state, setState] = useState<CopyState>("idle");
+export function CopyButton({ value, label }: { value: string; label: string }) {
   const { t: tr } = useI18n();
+  const [state, setState] = useState<CopyState>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {

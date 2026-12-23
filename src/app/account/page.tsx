@@ -46,12 +46,12 @@ const DEFAULT_TOKENS: readonly ConfiguredToken[] = [
     },
   },
 ];
-// import { nextChargeAmount, remainingDiscountCharges } from "@/lib/discount";
+import { nextChargeAmount, remainingDiscountCharges } from "@/lib/discount";
 import { mandateIsPastDue, mandatePastDueUntil, mandatePauseUntil, mandateSupportsSpendLimit, validateRecipient } from "@/lib/payflow-core";
 // The SDK-backed contract module loads on demand, so the Stellar SDK
 // stays out of this route's first-load bundle.
 import { loadPayflow, payflow, server } from "@/lib/lazy-payflow";
-// import { mandatePendingTransfer, mandateSupportsTransfer } from "@/lib/payflow-core";
+import { mandatePendingTransfer, mandateSupportsTransfer } from "@/lib/payflow-core";
 import { groupMandatesByStatus, mandateStatus } from "@/lib/mandate-status";
 import { createdAtDate, paymentDateRange, paymentRow, sortPaymentsNewestFirst } from "@/lib/payments";
 import {
@@ -99,7 +99,7 @@ import { StaleDataNotice } from "@/components/StaleDataNotice";
 import { Money } from "@/components/Money";
 import { VaultBalanceChart } from "@/components/VaultBalanceChart";
 import { NotificationCentre } from "@/components/NotificationCentre";
-// import { evaluateSubscriberNotifications } from "@/lib/notifications";
+import { evaluateSubscriberNotifications } from "@/lib/notifications";
 import { LoadingButton } from "@/components/LoadingButton";
 import {
   Badge,
