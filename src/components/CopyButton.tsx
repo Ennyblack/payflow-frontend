@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect, type ButtonHTMLAttributes } from "react";
 import { useI18n } from "@/i18n/provider";
-import { copyToClipboard } from "@/lib/clipboard";
 
+import { useEffect, useRef, useState } from "react";
+import { copyToClipboard } from "@/lib/clipboard";
 
 type CopyState = "idle" | "copied" | "error";
 
@@ -41,6 +41,7 @@ function CheckIcon() {
     </svg>
   );
 }
+
 /**
  * Copies the full value, never the truncated text shown beside it. The result
  * is announced through a polite live region so a screen-reader user knows the
@@ -77,13 +78,11 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
       <button
         type="button"
         onClick={() => void handleCopy()}
-        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted transition hover:bg-fg/10 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded transition hover:bg-fg/10 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${state === "copied" ? "text-accent motion-safe:animate-bounce" : "text-muted"}`}
         aria-label={state === "copied" ? tr("Copied!") : tr("Copy {0}", { "0": label })}
         title={tr("Copy {0}", { "0": label })}
       >
-        <span className={`inline-flex transition-transform duration-200 ${state === "copied" ? "scale-110 text-accent motion-safe:animate-bounce" : ""}`}>
         {state === "copied" ? <CheckIcon /> : <CopyIcon />}
-        </span>
       </button>
       <span role="status" aria-live="polite" className="sr-only">
         {announcement}
